@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    html, body, #map { height: 100%; margin: 0; padding: 0; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+</body>
+<script>
+  var map = L.map("map", {
+    center: [11.1271, 78.6569],
+    zoom: 7,
+  });
+
+  // 🌍 Street View Layer (OSM)
+  var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap contributors"
+  });
+
+  // 🛰️ Satellite View Layer (Esri)
+  var esriSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 18,
+    attribution: "Esri, Maxar, Earthstar Geographics"
+  });
+
+  // Default = Satellite
+  esriSat.addTo(map);
+
+  // Add Layer Control
+  var baseMaps = {
+    "🌍 Street Map": osm,
+    "🛰️ Satellite": esriSat
+  };
+  L.control.layers(baseMaps).addTo(map);
+</script>
+</html>
